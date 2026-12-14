@@ -1,0 +1,53 @@
+.pika {--green:#59613c;color:#30271f}
+.pika section {min-height:calc(100svh - 120px);scroll-snap-align:start;border-color:#ddd6c9}
+#page-stage:has(.pika #px-doc[hidden]) {scroll-snap-type:y proximity}
+.pika p {color:#51483d}
+.pika section:has(>footer){border-bottom:0}
+.pika footer {border-top:0;font-size:clamp(1.35rem,2.2vw,2rem)}
+.pika .pk-first {padding:1rem 0 3rem;gap:1.2rem}
+.pk-hero {position:relative;isolation:isolate;background:#14120f;color:#fff6e6;min-height:50svh;display:flex;align-items:center;border-radius:22px;overflow:hidden}
+.pk-hero img {position:absolute;right:0;width:68%;height:100%;object-fit:cover;mask-image:linear-gradient(90deg,transparent,#000 40%);z-index:-1}
+.pk-hero div {width:54%;padding:5%}
+#work-page .pk-hero h2 {font-size:clamp(2.75rem,5.4vw,5.8rem);line-height:1.03;text-wrap:balance;margin:.24em 0}
+.pk-hero p,.pk-hero small {color:#f3e3cd}
+.pk-intro {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5%}
+.pika .px-tags li,.pika article {border-color:#b7b79f}
+.pk-open {cursor:zoom-in!important;text-align:right}
+.pk-open span {display:inline-block;padding-top:.7rem}
+.pika dialog {width:95vw;max-width:95vw;border:none;padding:1rem;border-radius:14px}
+.pika dialog::backdrop {background:#14110edf}
+.pika dialog div {overflow:auto;max-height:74svh}
+.pika dialog img {min-width:2100px}
+.pika dialog button {padding:0 0 .8rem}
+.pika .pk-wave {width:100%;border-radius:18px;background:#f8f4ea}
+.pk-sky {width:100%;position:relative;overflow:hidden;border-radius:20px;height:clamp(300px,48svh,610px);background:#dfc5af url('assets/projects/creative-exploration/pika/landscape.jpg') center 68%/cover!important;cursor:crosshair!important}
+.pk-sky canvas {position:absolute;inset:0;width:100%;height:100%}
+.pk-sky i {position:absolute;transform:translate(-50%,-50%);border:2px solid white;background:#623e26aa;width:19px;height:19px;border-radius:50%}
+.pk-controls,.pk-modes {display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.pika .pk-play {gap:1rem}
+.pika .pk-modes button {padding:.6rem 0;border-bottom:2px solid transparent}
+.pika .pk-modes button[aria-pressed=true] {border-color:currentColor}
+.pk-wave {margin-top:1rem;stroke:#76533c;stroke-width:2}
+.pika .px-split img {border-radius:16px;max-height:62svh;object-fit:cover;object-position:center bottom}
+@media(max-width:760px){
+ .pika section {min-height:0;gap:1.1rem}
+ .pk-intro {grid-template-columns:1fr;gap:.5rem}
+ .pk-hero {align-items:start;padding-bottom:58vw}
+ .pk-hero div {width:100%;padding:7%}
+ .pk-hero img {width:100%;bottom:0;height:72vw;mask-image:linear-gradient(transparent,black 24%)}
+ .pk-sky {background-position:72% center!important}
+ .pk-cards article {padding:.65rem 0}
+ .pk-cards article svg {float:left;margin-right:1rem}
+}
+.pika .pk-build img {width:auto;max-width:100%;height:auto;margin:auto}
+.pk-sky video {position:absolute;left:3%;bottom:5%;width:clamp(98px,22%,210px);height:auto;max-height:40%;transform:scaleX(-1);border-radius:14px;box-shadow:0 3px 18px #0005;outline:1px solid #fff9;pointer-events:none}
+.pk-sky i {z-index:1;pointer-events:none}
+.pika .px-explore {min-height:34svh;align-items:center;text-align:center}
+.pika .px-pages {grid-template-columns:100%;overflow:visible}
+.pika .px-pages img {aspect-ratio:3200/1132;object-fit:contain}
+.pika .px-tools {gap:.6rem}
+.pk-show>div {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(4px,1vw,12px)}
+.pk-show button:last-child {grid-column:1/-1}
+.pk-show img {aspect-ratio:2/3;object-fit:cover}
+.pk-show button:last-child img {aspect-ratio:3/2}
+.pika dialog:has(img[src$=".webp"]) img {min-width:0;max-height:72svh;object-fit:contain}

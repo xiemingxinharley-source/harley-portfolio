@@ -1,0 +1,64 @@
+.rb{--green:#116d69;color:#15383c}
+.rb section{min-height:calc(100svh - 126px);scroll-snap-align:start;border-color:#dae9ec}
+#page-stage:has(.rb){scroll-snap-type:y proximity}
+.rb p,.rb aside{color:#435e64}
+.rb img,.rb video{border-radius:24px}
+.rb .px-tags li{border-color:#a9dfdb}
+.rb-film,.rb-mark{position:relative;max-width:min(100%,48svh);margin:auto;width:100%}
+.rb .rb-film small,.rb .rb-mark+small,.rb-home+small{display:block;text-align:center;margin-top:10px;font-size:.95rem}
+.rb-home{aspect-ratio:1;overflow:hidden;border-radius:26px;max-height:60svh;margin:auto}
+.rb .rb-home img{height:100%;object-fit:cover;object-position:4% center}
+.rb-cycle,.rb-flow,.rb-switch{display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:var(--green)}
+.rb-cycle svg{width:64px}
+.rb-cards,.rb-parts,.rb-photos,.rb-people,.rb .rb-detail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.rb .rb-detail,.rb-people{align-items:center;gap:5%}
+.rb-cards:has(article:nth-child(4)){grid-template-columns:repeat(4,minmax(0,1fr))}
+.rb-cards article{border:0;padding:1.4rem;border-radius:22px;background:linear-gradient(135deg,#edf9f6,#f1f6fc)}
+.rb-cards article:hover{transform:none}
+.rb-cards article svg{width:88px}
+.rb-people .rb-cards{grid-template-columns:1fr}
+.rb-people article:first-child{background:#d6f4ee}
+.rb-people p{margin:0}
+.rb .rb-people img{aspect-ratio:1;object-fit:cover;object-position:left}
+.rb-options{display:grid;gap:.4rem}
+.rb-options button,.rb-switch button{border-radius:18px;padding:.7em 1em;text-align:left;background:#f3f7fa}
+.rb button[aria-pressed=true]{background:#d3f4ed;color:#075955}
+.rb-options+p{min-height:5em}
+.rb .rb-mark svg{position:absolute;inset:0;width:100%;height:100%}
+.rb-mark circle{transition:cx .35s,cy .35s}
+.rb section>img{max-height:59svh;object-fit:contain}
+.rb-view{padding:16px;border-radius:26px;background:radial-gradient(white,#eaf6f7)}
+.rb-view canvas{width:100%;cursor:grab;touch-action:pan-y}
+.rb-view label{display:flex;align-items:center;gap:12px;margin:.6rem}
+.rb-view input{accent-color:var(--green);flex:1;min-width:0}
+.rb-view [hidden]{display:none}
+.rb-parts img{border-radius:10px;aspect-ratio:4/3;object-fit:cover;object-position:center}
+.rb-photos{grid-template-columns:1fr 1fr 2fr}
+.rb-photos>img{aspect-ratio:3/4;object-fit:cover}
+.rb-wiring{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;align-content:center}
+.rb-wiring span{width:calc((100% - 16px)/3);aspect-ratio:1;border-radius:clamp(14px,2vw,24px);background:url("assets/projects/product-innovation/rebeat/wiring.jpg") 1.6% 3% / 318% auto no-repeat}
+.rb-wiring span:nth-child(2){background-position:50% 3%}
+.rb-wiring span:nth-child(3){background-position:98.4% 3%}
+.rb-wiring span:nth-child(4){background-position:25.8% 97%}
+.rb-wiring span:nth-child(5){background-position:74.2% 97%}
+@media(max-width:800px){
+.rb .rb-detail,.rb-people{grid-template-columns:1fr;gap:1.2rem}
+.rb-cards:has(article:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}
+.rb-cards article{padding:1rem;overflow-wrap:anywhere}
+.rb-cards,.rb-photos{gap:8px}
+.rb .rb-people img{aspect-ratio:auto}
+.rb-photos{grid-template-columns:1fr 1fr}
+.rb-wiring{grid-column:span 2}
+.rb .rb-film{max-width:100%}
+.rb-cards:not(:has(article:nth-child(3))){grid-template-columns:1fr}
+}
+.rb-cover{position:relative;display:block;width:100%}
+.rb-cover img{aspect-ratio:4/5;object-fit:cover}
+.rb-cover span,.rb-modal button{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;color:white;background:#104c4bd9}
+.rb-cover span{position:absolute;bottom:1rem;left:1rem}
+.rb-cover:hover span{background:var(--green)}
+.rb-modal{position:fixed;inset:0;margin:auto;padding:0;border:0;background:transparent;width:min(94vw,1200px,calc((100dvh - 90px)*16/9));max-height:98dvh}
+.rb-modal::backdrop{background:#061b20e8}
+.rb-modal button{margin:0 0 8px auto;background:#ffffff24;font:30px/1 sans-serif}
+.rb .rb-modal video{display:block;width:100%;aspect-ratio:16/9;background:black;border-radius:14px}
+#page-stage:has(.rb-modal[open]){overflow:hidden}

@@ -1,0 +1,194 @@
+#home .intro{max-width:46ch;line-height:1.55}
+#home .professional{color:var(--mint-ink);font:1.06rem/1.5 var(--journal-font);margin-top:.85rem;text-wrap:balance}
+#about .about-copy h2{font-size:clamp(2.3rem,4.7vw,4.7rem);line-height:1.12;margin:.35em 0}
+#about .about-copy p:not(.eyebrow){line-height:1.58;max-width:62ch}
+#skills-list,#skill-detail{max-width:990px}
+#skills-list .skill-name{text-wrap:balance}
+#work-overview{font:1rem/1.6 var(--case-font);padding:clamp(24px,4vw,76px) 0 8vh}
+.show-head{display:grid;grid-template-columns:1.25fr 1fr;align-items:end;gap:4vw}
+.show-head h2{font:600 clamp(2.55rem,5.1vw,5.1rem)/1.06 var(--case-font);letter-spacing:-.055em;margin:0 0 .2em}
+.show-head [data-t=workLine]{font:clamp(1.22rem,2.1vw,2.05rem)/1.3 var(--journal-font);color:var(--mint-ink)}
+.show-head>p,.show-desc{color:var(--muted);max-width:65ch;text-wrap:pretty}
+#work-overview #categories{grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(58px,7vw,112px) clamp(22px,3.6vw,60px);margin-top:clamp(36px,5vw,78px)}
+.show-piece{grid-column:span 6;display:flex;flex-direction:column;min-width:0;text-decoration:none}
+.show-piece:hover{text-decoration:none}
+.show-art{display:flex;align-items:center;justify-content:center;gap:1.25%;width:100%}
+.show-art img{display:block;width:100%;height:auto;object-fit:contain}
+[data-piece=dichat] .show-art{aspect-ratio:16/9;background:#f5f4f0}
+[data-piece=dichat] img{width:31%}
+.show-text{margin:1.4rem 0;display:grid;gap:1rem}
+#work-overview h3{font:650 clamp(1.85rem,3.2vw,3.25rem)/1.08 var(--case-font);letter-spacing:-.045em;margin:0 0 .3em;text-wrap:balance}
+.show-line{font-size:clamp(1.12rem,1.55vw,1.5rem);line-height:1.32;text-wrap:pretty}
+.show-piece ul{display:flex;flex-wrap:wrap;gap:.35rem .9rem;padding:0;margin:1rem 0 0;list-style:none;color:var(--mint-ink);font-size:.88rem;font-weight:600}
+.show-piece li{display:flex;align-items:center;gap:.46rem}
+.show-piece li:before{content:"";width:5px;height:5px;background:currentColor;border-radius:50%}
+@media(hover:hover) and (pointer:fine){
+ .show-art{filter:grayscale(.94)}
+ .show-piece:is(:hover,:focus-visible) .show-art{filter:none}
+}
+@media(prefers-reduced-motion:no-preference){
+ .show-art{transition:filter .55s ease}
+}
+@media(max-width:850px){
+ .show-head{grid-template-columns:1fr;gap:1rem}
+ #work-overview #categories{grid-template-columns:minmax(0,1fr)}
+ #categories .show-piece[data-piece]{grid-column:1}
+ [data-piece=rebeat] img{max-height:64svh;width:auto;max-width:100%}
+ .show-text{margin:1.1rem 0}
+ #home .professional{font-size:.96rem}
+}
+#home .professional{display:flex;flex-wrap:wrap;gap:.12rem .5rem}
+#home .professional span+span:before{content:"·";padding-right:.5rem}
+@media(max-width:480px){
+ #software-list li,#software-list h4{overflow-wrap:anywhere}
+ #skills-list .skill-name{overflow-wrap:anywhere}
+}
+
+@font-face{font-family:WenKai;src:url(assets/fonts/WenKai.ttf);font-display:swap}
+@font-face{font-family:NotoHK;src:url(assets/fonts/NotoHK.otf);font-display:swap}
+:root{
+ --folio-title:var(--journal-font);--folio-body:var(--case-font);
+ --folio-size:1rem;--folio-leading:1.6;--folio-spacing:.01em;--folio-width:65ch;
+}
+html:lang(zh-CN){
+ --folio-body:Nunito,"Noto Sans CJK",sans-serif;--folio-title:var(--folio-body);
+ --folio-size:clamp(1rem,1.22vw,1.125rem);--folio-leading:1.8;--folio-spacing:.025em;--folio-width:36em;
+}
+html:lang(zh-HK){
+ --folio-body:Nunito,NotoHK,"Noto Sans CJK",sans-serif;--folio-title:var(--folio-body);
+ --folio-size:clamp(1rem,1.2vw,1.125rem);--folio-leading:1.85;--folio-spacing:.035em;--folio-width:34em;
+}
+.collection{grid-column:1/-1;display:grid;grid-template-columns:subgrid;gap:inherit;row-gap:1.5rem}
+.collection[hidden]{display:none}
+.collection h2{grid-column:1/-1;font:400 clamp(1.55rem,2.65vw,2.65rem)/1.2 var(--folio-title);display:flex;gap:.65em;align-items:baseline}
+.collection-grid{grid-column:1/-1;display:grid;grid-template-columns:subgrid;row-gap:clamp(58px,7vw,112px)}
+html:lang(zh) :is(#home,#about-screen,#work-overview,.top nav,#contact){--journal-font:var(--folio-title);--rounded-chinese:var(--folio-body);font-family:var(--folio-body);line-break:strict;word-break:normal}
+html:lang(zh) :is(#home .intro,#about .about-copy p:not(.eyebrow),#work-overview){
+ font:400 var(--folio-size)/var(--folio-leading) var(--folio-body);letter-spacing:var(--folio-spacing);text-wrap:pretty;
+}
+html:lang(zh) :is(#about .about-copy p:not(.eyebrow),.show-desc,.show-head>p){max-width:var(--folio-width)}
+html:lang(zh) :is(#about .about-copy h2,.show-head h2){font:400 clamp(2rem,4.1vw,4.15rem)/1.25 var(--folio-title);letter-spacing:.015em}
+html:lang(zh) #home .lead{font:clamp(1.4rem,2.25vw,2rem)/1.4 var(--folio-title);max-width:none}
+html:lang(zh) #home .intro{max-width:24em}
+.phrase{display:inline-block;max-width:100%;text-wrap:balance}
+html:lang(zh) .show-line{font:clamp(1.2rem,1.68vw,1.65rem)/1.48 var(--folio-title)}
+html:lang(zh) .show-piece ul{font:400 .9rem/1.65 var(--folio-body);letter-spacing:normal}
+@media(max-width:850px){
+ html:lang(zh) #home .professional{font-size:clamp(.82rem,4vw,1rem)}
+}
+html:lang(zh) #home .intro .phrase{display:block}
+html:lang(zh) #about-screen h2{font-family:var(--folio-title)}
+@media(max-width:400px){
+ html:lang(zh) .show-head>p{letter-spacing:0}
+}
+
+#home h1,.top .brand,#software-list li{font-family:"Gochi Hand",var(--folio-body)}
+
+/* Locale-specific type for the shared screens and translated case copy. */
+html:lang(zh){
+ --rounded-chinese:var(--folio-body);
+ --journal-font:"Gochi Hand",var(--folio-title);
+ --case-font:var(--folio-body);
+ --folio-heading:clamp(1.8rem,3.6vw,3.5rem);
+ line-break:strict;word-break:normal;
+}
+html:lang(zh) :is(#about-screen,#contact-screen,#work-overview,#work-page,.top nav){
+ line-break:strict;word-break:normal;
+}
+html:lang(zh) :is(#contact-screen,#about-screen,#work-page) :is(p,li,dd,figcaption,label,input,textarea,small){
+ font-family:var(--folio-body);text-wrap:pretty;
+}
+html:lang(zh) :is(#contact-screen,#about-screen) p:not(.eyebrow,.closing-quote,.fine){
+ font-size:var(--folio-size);line-height:var(--folio-leading);letter-spacing:var(--folio-spacing);max-width:var(--folio-width)
+}
+html:lang(zh) :is(#contact-screen,#about-screen,#work-overview) :is(h2,.show-head h2),
+html:lang(zh) #about .about-copy h2{
+ font:400 var(--folio-heading)/1.28 var(--folio-title);letter-spacing:.015em;text-wrap:balance;
+}
+html:lang(zh) #contact h2{max-width:none;font-size:min(var(--folio-heading),10vw)}
+html:lang(zh) #work-page :is(h2,h3,h4,h5).cjk-copy{
+ font-family:Nunito,var(--folio-title);font-weight:400;letter-spacing:.01em;line-height:1.3;
+}
+html:lang(zh) #work-page p.cjk-copy{line-height:1.75}
+html:lang(zh) :is(h1,h2,h3,h4,h5,button,.pill,.skill-name,.stop-date,.show-meta,.show-line,.show-desc,.closing-quote,.show-go){text-wrap:balance;line-break:strict}
+html:lang(zh) :is(.top nav a,.about-jumps a,.skill-name,.stop-date,#timeline strong,.language-control button,.show-go){font-family:var(--folio-body);line-height:1.45;letter-spacing:normal}
+html:lang(zh) #software-list li,html:lang(zh) #home h1,html:lang(zh) .top .brand{font-family:"Gochi Hand",var(--folio-body)}
+html:lang(zh) #skills-list .skill-name{overflow-wrap:normal}
+html:lang(zh) .cjk-copy{line-break:strict;word-break:normal;overflow-wrap:break-word}
+
+.cjk-copy .phrase-unit{display:inline-block;max-width:100%;text-wrap:balance;vertical-align:baseline}
+
+html:lang(zh) #work-page .cjk-copy{ text-wrap:balance }
+html:lang(zh) #work-page p.cjk-long{text-wrap:pretty}
+@media(max-width:480px){
+ html:lang(zh) #work-overview .collection h2{font-size:min(8.6vw,2.1rem)}
+ html:lang(zh) #work-page :is(h2,h3).cjk-copy{font-size:min(8vw,2rem)}
+}
+@media(max-width:760px){
+ html:lang(zh) .px .px-users{grid-template-columns:repeat(3,minmax(0,1fr))}
+ html:lang(zh) .px-users :is(article,button,h4,p){min-width:0;max-width:100%}
+ html:lang(zh) #work-page .px-users h4.cjk-copy{font-size:clamp(.88rem,3.9vw,1rem)}
+}
+.work-jumps{grid-column:1/-1;position:relative;border-bottom:1px solid var(--line)}
+.work-jumps:after{content:'';position:absolute;bottom:100%;right:2%;width:clamp(34px,4vw,56px);aspect-ratio:100/58;background:url(assets/mascot/cat-peeking.png) center bottom/contain no-repeat}
+.work-jumps button{display:grid;width:100%;grid-template-columns:1.25fr 1fr;align-items:center;gap:4vw;font:inherit;cursor:pointer;background:none;border:0;border-top:1px solid var(--line);padding:clamp(1.6rem,3vw,3rem) 0;color:inherit;text-align:left}
+.work-jumps button:is(:hover,:focus-visible,[aria-expanded=true]){color:var(--mint-ink)}
+.jump-title{font:400 clamp(1.5rem,2.55vw,2.45rem)/1.25 var(--folio-title);text-wrap:balance}
+html:lang(zh) .jump-title{font-size:clamp(1.24rem,2vw,1.95rem);letter-spacing:.015em}
+.jump-copy{color:var(--muted);text-wrap:pretty}
+@media(prefers-reduced-motion:no-preference){
+ .jump-title{transition:color .25s,transform .25s}
+ .work-jumps button:is(:hover,:focus-visible) .jump-title{transform:translateX(.25em)}
+}
+@media(max-width:850px){
+ .work-jumps button{grid-template-columns:1fr;gap:.6rem;padding:1.35rem 0}
+ .jump-copy{font-size:.94rem}
+}
+.collection{scroll-margin-top:1.2rem}
+.collection>header{grid-column:1/-1}
+#work-overview .collection header h2{font:400 clamp(1.7rem,3.1vw,3rem)/1.22 var(--folio-title);text-wrap:balance}
+.collection-grid{row-gap:clamp(38px,4vw,64px)}
+.collection-grid .show-art{aspect-ratio:16/9;overflow:hidden;position:relative}
+.collection-grid .show-art img{height:100%;min-width:0;object-fit:cover}
+.collection-grid .show-art img:only-child{position:absolute;inset:0}
+.collection-grid [data-piece=mira] img{object-position:27% center}
+.collection-grid [data-piece=dichat] img{width:32.5%}
+.collection-grid .show-text{gap:.6rem;margin:1rem 0}
+.piece-heading{display:flex;align-items:baseline;justify-content:space-between;gap:.45rem 1rem;flex-wrap:wrap;margin-bottom:.55rem}
+#work-overview .collection-grid h3{font-size:clamp(1.55rem,2.5vw,2.5rem);margin:0;flex:1 1 auto;min-width:0}
+.piece-year{font:400 .96rem/1.4 var(--folio-body);color:var(--mint-ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* Skills */
+#skills-list .skill-icon,#software-list li span{filter:grayscale(1)}
+#software-list li span{color:var(--tool-color);flex:none}
+#skills-list button:is(:hover,:focus-visible,[aria-pressed=true]) .skill-icon,
+#software-list section:is(:hover,:active) li span{filter:none}
+@media(prefers-reduced-motion:no-preference){
+ #software-list li span,#skills-list .skill-icon{transition:filter .35s,transform .25s}
+ #software-list li:hover span{transform:rotate(-5deg)}
+}
+#skill-languages{text-align:center;margin:2rem auto 0}
+#skill-languages h3,.software-skills h3{font:400 1.65rem/1.3 var(--folio-title);margin:0}
+#skill-languages div{margin-top:.55rem;font:1rem/1.6 var(--folio-body)}
+#skill-languages span{display:inline-block}
+#skills #software-list h4{font:400 1.07rem/1.4 var(--folio-title)}
+#skills #skill-detail span{text-wrap:balance;max-width:100%}
+@media(max-width:760px){
+ #skills-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #skills-list .skill-name,#skill-detail span{font-size:.95rem}
+ #skills #software-list section{padding:.55rem}
+ #software-list li{font-size:.89rem}
+}
+.pika .pk-intro>footer{border-top:0}
+@media(min-width:761px){
+ html:lang(en) #contact-form{align-self:stretch;grid-template-rows:auto auto 1fr auto auto}
+ html:lang(en) #contact-form label:nth-child(3){grid-template-rows:auto 1fr}
+ html:lang(en) #contact-form textarea{height:100%;min-height:6rem}
+}
+
+html:lang(zh) .cjk-copy {text-wrap:balance}
+html:lang(zh) .cjk-copy.cjk-long {text-wrap:pretty}
+html:lang(zh) .cjk-clause {display:inline-block;max-width:100%;vertical-align:top;text-wrap:balance}
+html:lang(zh) #work-page .ag-flow li{flex:1 1 7em}
+html:lang(zh) #work-page .px-users h4.cjk-copy{font-size:clamp(.8rem,3.45vw,1rem)}
+html:lang(zh) .cjk-clause .phrase-unit{white-space:pre-wrap;overflow-wrap:anywhere}
