@@ -747,3 +747,6 @@ html:has(#album[open]){overflow:hidden}
 #direct-email{width:fit-content;max-width:100%;padding:0 .65rem;border-radius:22px;white-space:normal;font-size:clamp(.8rem,3.7vw,1rem)}
 #direct-email svg{flex:none;width:20px}
 @media(max-width:540px){.contact-email{grid-template-columns:minmax(0,1fr)}#direct-email{grid-row:auto}}
+#contact.contact{display:block;text-align:center}
+#contact .contact-cat,#contact .lead{margin-inline:auto}
+#contact .contact-email{justify-content:center;justify-items:center}

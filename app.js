@@ -32,8 +32,6 @@ const groups = {
 
 
 const languageControl = document.querySelector(".language-control");
-const form = document.querySelector("#contact-form");
-const status = document.querySelector("#form-status");
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const workOverview = document.querySelector("#work-overview");
 const workPage = document.querySelector("#work-page");
@@ -172,8 +170,6 @@ function setLanguage(value) {
   document.querySelectorAll(".chime-button").forEach(button => {
     button.setAttribute("aria-label", copy.swingLetter + " " + button.textContent.trim());
   });
-  if (submitted) status.textContent = copy.received;
-  for (const field of form.querySelectorAll("input, textarea")) field.setCustomValidity("");
 }
 
 const portfolioPages = {
@@ -581,20 +577,6 @@ function changeLanguage(value) {
   try { localStorage.setItem("harley-lang", lang); } catch {}
 }
 
-form.addEventListener("submit", event => {
-  event.preventDefault();
-  const fields = new FormData(form);
-  const body = [fields.get('message'), '', fields.get('name'), fields.get('email')].join('\r\n');
-  window.location.href = emailLink.href + '?body=' + encodeURIComponent(body);
-  submitted = true;
-  status.textContent = translations[lang].received;
-});
-form.addEventListener("invalid", event => {
-  const field = event.target;
-  const copy = translations[lang];
-  field.setCustomValidity(field.validity.valueMissing ? copy.invalid : copy.invalidEmail);
-}, true);
-form.addEventListener("input", event => event.target.setCustomValidity(""));
 
 const trail = document.querySelector("#paw-trail");
 let pawTimer;
