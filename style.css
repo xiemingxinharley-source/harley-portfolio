@@ -345,6 +345,7 @@ html:lang(zh) .closing-quote{font-family:var(--journal-font)}
 .hero-cv:hover{transform:rotate(-7deg) scale(1.1)}
 .hero-cv svg{width:1.65rem;height:1.65rem}
 .journal-cat{border:0;background:none;padding:0}
+.scrapbook{touch-action:pan-y}
 .journal-cat img{filter:none;transition:filter .5s ease,transform .25s ease}
 .journal-cat:hover img{transform:scale(1.05)}
 .journal-cat[aria-pressed=true] img{filter:none}

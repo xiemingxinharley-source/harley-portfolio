@@ -121,7 +121,7 @@ function setLanguage(value) {
   const index = locales.indexOf(lang);
   const resumeCode = ['EN','SC','TC'][index];
   document.querySelectorAll('.hero-cv, #resume').forEach(link => {
-    link.href = 'assets/Harley_Resume_' + resumeCode + '.pdf';
+    link.href = 'assets/Harley_Resume_General_' + resumeCode + '.pdf';
   });
   languageControl.querySelectorAll("[data-locale]").forEach(button => {
     button.setAttribute("aria-pressed", String(button.dataset.locale === lang));
@@ -686,6 +686,10 @@ chimes.addEventListener("pointerover", event => {
   const button = event.target.closest(".chime-button");
   if (button && event.pointerType === "mouse") playChimes(button);
 });
+chimes.addEventListener("pointerdown", event => {
+  const button = event.target.closest(".chime-button");
+  if (button && event.pointerType !== "mouse") playChimes(button);
+});
 
 if ("IntersectionObserver" in window && !reduced.matches) {
   const observer = new IntersectionObserver(([entry]) => {
@@ -728,17 +732,27 @@ refreshTypography();
 
 (() => {
   const cover = document.querySelector('.scrapbook');
-  const motion = matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+  const motion = matchMedia('(prefers-reduced-motion:no-preference)');
+  let activePointer = null;
   cover.addEventListener('pointermove', event => {
-    if (!motion.matches || event.pointerType === 'touch') return;
+    if (!motion.matches || (event.pointerType === 'touch' && activePointer !== event.pointerId)) return;
     const box = cover.getBoundingClientRect();
     cover.style.setProperty('--slide-x', ((event.clientX-box.left)/box.width-.5)*24+'px');
     cover.style.setProperty('--slide-y', ((event.clientY-box.top)/box.height-.5)*16+'px');
   });
+  cover.addEventListener('pointerdown', event => {
+    if (event.pointerType === 'touch') {
+      activePointer = event.pointerId;
+      cover.setPointerCapture?.(event.pointerId);
+    }
+  });
   function resetCover() {
+    activePointer = null;
     cover.style.removeProperty('--slide-x');
     cover.style.removeProperty('--slide-y');
   }
   cover.addEventListener('pointerleave', resetCover);
+  cover.addEventListener('pointerup', resetCover);
+  cover.addEventListener('pointercancel', resetCover);
   motion.addEventListener('change', resetCover);
 })();
